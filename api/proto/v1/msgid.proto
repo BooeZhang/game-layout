@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package v1.msgid;
+
+option go_package = "game-layout/api/proto/v1;v1";
+
+enum MsgID {
+	  // 预留0
+  MSG_ID_NONE = 0;
+
+
+}

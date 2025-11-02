@@ -1,0 +1,78 @@
+# 游戏网关配置文件 - 简化版
+# 支持环境变量覆盖，格式：GAME_<SECTION>_<KEY>
+# 例如：GAME_SERVER_PORT=9090 将覆盖 server.port 的值
+
+[app]
+name = "game-gateway"
+version = "1.0.0"
+env = "development"
+debug = true
+
+[gate]
+gateway_id = "gate-1"
+idle_timeout = "300s"
+max_connections = 10000
+rpc_address = ":9100"
+
+[tcp]
+port = 8000
+
+[ws]
+port = 8001
+
+[auth]
+enabled = true
+secret = "your-secret-key"
+token_ttl = "24h"
+algorithm = "HS256"
+
+[rate_limit]
+enabled = true
+rps = 100
+burst_size = 200
+window_size = "1m"
+
+[logger]
+level = "info"
+format = "json"
+output = "stdout"
+max_size = 100
+max_backups = 3
+max_age = 7
+compress = true
+
+[monitor]
+enabled = true
+host = "0.0.0.0"
+port = 8888
+metrics_path = "/metrics"
+
+[database]
+DbURL = "mongodb://127.0.0.1:27017"
+DbName = "Game"
+DbMaxSessionNum = 100
+
+[redis]
+host = "localhost"
+port = 6379
+password = ""
+db = 0
+pool_size = 10
+dial_timeout = "5s"
+read_timeout = "3s"
+write_timeout = "3s"
+
+[rpc]
+enabled = true
+etcd_endpoints = ["127.0.0.1:2379"]
+username = "root"
+password = "root"
+base_path = "/game/service"
+timeout = "10s"
+
+# 大厅服配置
+[hall]
+service_id = "hall-1"
+name = "hallService"
+service_address = "127.0.0.1:9000"
+version="1.0.0"

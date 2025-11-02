@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package v1.notify;
+
+import "v1/common.proto";
+
+option go_package = "game-layout/api/v1;v1";
